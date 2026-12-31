@@ -4,56 +4,28 @@ import Lenis from 'lenis'
 import {draw} from './scene'
 const $=s=>document.querySelector(s)
 const data=[
- ['Vitrine automotiva','A proposta é explorar um veículo por dentro e por fora. Nesta amostra, alterne entre os dados da ficha técnica.'],
- ['Central de catálogos','Três vitrines em um só lugar. A ideia é deixar o visitante escolher o setor, conferir os produtos e montar um pedido para enviar por mensagem.'],
- ['Bordado personalizado','Uma prévia mostra como o nome vai ficar no bordado antes de fechar o pedido. Experimente digitar um nome abaixo.'],
- ['Biografia interativa','Uma linha do tempo organiza momentos de uma trajetória por ano. As datas e os eventos desta demonstração são fictícios.'],
- ['Clínica odontológica','Página que reúne tratamentos, planos e um atalho para solicitar uma consulta.'],
- ['Agenda de barbearia','O cliente escolhe o serviço e vê os horários livres. A equipe pode bloquear períodos e gerenciar reservas.'],
- ['Gráfica online','Uma loja de personalizados que calcula preços por medida ou quantidade e reúne os detalhes do pedido no carrinho.'],
- ['Mostruário de estofados','Uma galeria de modelos e tecidos ajuda o visitante a escolher o acabamento e solicitar um orçamento de reforma.'],
- ['Perfil de dentista','Apresentação profissional com informações sobre tratamentos, localização e atendimento.'],
- ['LOPESX Analytics','Painel privado que desenvolvi para acompanhar visitas aos meus sites e interações com links de apresentação.','Projeto pessoal'],
- ['Materiais de construção','Vitrine de materiais para obras e serralheria, com seleção de itens para orçamento.'],
- ['Catálogo de moda','Uma vitrine para escolher peças, cores e tamanhos e enviar o pedido por mensagem.']
-]
-const samples=[
- [['Motor','1.5 turbo'],['Câmbio','Automático'],['Autonomia','620 km']],
- [['Proteção','Luvas e capacetes'],['Construção','Perfis e chapas'],['Vestuário','Camisas e calças']],
- [['Seu nome','LOPES']],
- [['2021','Primeira exposição'],['2023','Novo ateliê'],['2025','Oficina aberta']]
+['Brazilcar','Automotivo','Uma visita à loja começa com um passeio em torno do Jeep Compass. A rolagem leva o visitante da vista externa até o interior do carro e apresenta o catálogo.','car.webp','brazilcar'],
+['Cia do EPI','Catálogo multimarcas','Uma central com três vitrines. O visitante escolhe entre Cia do EPI, Aço e Cia e Bendle, consulta as categorias e monta o pedido para enviar pelo WhatsApp.','hero-epi.webp','cia-do-epi'],
+['Shopping do Policial','Fardamentos','Catálogo de artigos militares com personalização de camisas e bordados. O cliente pode conferir o nome no sutache antes de enviar o pedido.','fabrica.webp','shopping-do-policial'],
+['Gabriel César','Biografia interativa','Uma linha do tempo reúne fotos, vídeos e momentos da trajetória de Gabriel César em Parnamirim.','colete-gc.jpg','gabriel-cesar'],
+['Queiroz Odontologia','Clínica','Uma apresentação da clínica, dos planos e do espaço de atendimento com agendamento pelo WhatsApp.','hero.jpg','odonto-queiroz'],
+['Barbearia Cordeiro','Agendamento','A agenda mostra horários disponíveis para cada serviço e permite à barbearia bloquear períodos e gerenciar reservas.',null,'cordeiro-barbee'],
+['Coisas da Juh','Loja virtual','Uma gráfica com produtos personalizados, cálculo de preço por medida ou quantidade e carrinho que organiza os detalhes do pedido para o WhatsApp.'],
+['Casa do Sofá Design','Móveis e decoração','Projeto de apresentação de estofados e reformas para uma loja de Parnamirim.'],
+['Dr. Wittally Lima','Odontologia','Site de apresentação profissional com informações sobre a clínica e os tratamentos odontológicos.'],
+['LOPESX Analytics','Sistema privado','Painel privado para acompanhar os acessos aos sites e as interações com links de apresentação comercial.'],
+['Aço e Cia','Cia do EPI','Vitrine de materiais para construção e serralheria. Para conferir os produtos, escolha Aço e Cia na central de catálogos.','hero-aco.webp','cia-do-epi'],
+['Bendle','Cia do EPI','Catálogo de moda com seleção de peças e pedido pelo WhatsApp. Selecione Bendle na central para entrar na vitrine.','hero-bendle.webp','cia-do-epi']
 ]
 const arrow=$('.contact svg').outerHTML
 const modal=$('dialog')
-function preview(i){
- return '<div class="sample s'+i+'"><div class="sheet"><small>'+samples[i][0][0]+'</small><strong>'+samples[i][0][1]+'</strong><div class="lines"></div></div></div>'
-}
-data.forEach(([name,desc,status='Projeto conceitual'],idx)=>{
- const el=document.createElement('button')
- const caption='<span class="caption">'+name+'<small>'+status+'</small></span><b>'+arrow+'</b>'
+data.forEach(([name,type,desc,img,url],idx)=>{
+ let el=document.createElement('button'),photo=img?'<img loading="lazy" alt="" src="img/'+img+'">':''
  el.className=idx<4?'card':'row'
- el.innerHTML=idx<4?'<div class="pic" aria-hidden="true">'+preview(idx)+'</div><div class="row">'+caption+'</div>':caption
+ el.innerHTML=idx<4?'<div class="pic">'+photo+'</div><div class="row">'+name+'<small>'+type+'</small><b>'+arrow+'</b></div>':name+'<small>'+type+'</small><b>'+arrow+'</b>'
  el.onclick=()=>{
-  $('article').innerHTML='<small>'+status+'</small><h2 id="project-name">'+name+'</h2><p>'+desc+'</p>'
-  if(idx<4){
-   $('article').insertAdjacentHTML('beforeend',preview(idx)+'<div class="controls"></div>')
-   const value=$('article strong'), label=$('article .sheet small')
-   if(idx===2){
-    $('.controls').innerHTML='<label>Nome no bordado<input maxlength="12" placeholder="LOPES" autocomplete="off"></label>'
-    $('article input').oninput=e=>value.textContent=e.target.value.trim().toUpperCase()||'LOPES'
-   }else samples[idx].forEach(([key,text],i)=>{
-    const button=document.createElement('button')
-    button.textContent=key
-    button.setAttribute('aria-pressed',i===0)
-    button.onclick=()=>{
-     label.textContent=key
-     value.textContent=text
-     document.querySelectorAll('.controls button').forEach(btn=>btn.setAttribute('aria-pressed',btn===button))
-    }
-    $('.controls').append(button)
-   })
-  }
-  modal.showModal();modal.scrollTop=0;lenis?.stop()
+ $('article').innerHTML='<small>'+type+'</small>'+photo+'<h2>'+name+'</h2><p>'+desc+'</p>'+(url?'<a class="cta" target="_blank" rel="noopener" href="https://'+url+'.vercel.app/">Visitar '+(idx>=10?'central':'site')+' '+arrow+'</a>':'')
+ modal.showModal();modal.scrollTop=0;lenis?.stop()
  }
  $(idx<4?'#grid':'#list').append(el)
 })
