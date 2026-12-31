@@ -19,6 +19,49 @@ const data=[
 ]
 const arrow=$('.contact svg').outerHTML
 const modal=$('dialog')
+// Mantém os projetos adicionais separados do pacote compilado.
+const novos=document.createDocumentFragment()
+const sites=new Set(data.filter(p=>p[4]).map(p=>'https://'+p[4]+'.vercel.app/'))
+for(const {nome,categoria,descricao,url,imagem} of window.projetosNovos || []){
+ if(!url?.startsWith('https://') || sites.has(url))continue
+ sites.add(url)
+ const el=document.createElement('button')
+ el.className='row novo'
+ const thumb=document.createElement('img')
+ if(imagem?.startsWith('https://')){
+  thumb.alt=''
+  thumb.className='miniatura'
+  thumb.loading='lazy'
+  thumb.onerror=()=>thumb.remove()
+  thumb.src=imagem
+  el.append(thumb)
+ }
+ const caption=document.createElement('span')
+ caption.textContent=nome
+ const tag=document.createElement('small')
+ tag.textContent=categoria
+ caption.append(tag)
+ const icon=document.createElement('b')
+ icon.innerHTML=arrow
+ el.append(caption,icon)
+ el.onclick=()=>{
+  const article=$('article')
+  article.innerHTML='<small></small><h2></h2><p></p><a class="cta" target="_blank" rel="noopener">Visitar site '+arrow+'</a>'
+  article.querySelector('small').textContent=categoria
+  article.querySelector('h2').textContent=nome
+  article.querySelector('p').textContent=descricao
+  article.querySelector('a').href=url
+  if(thumb.isConnected){
+   const photo=thumb.cloneNode()
+   photo.className='amostra'
+   photo.onerror=()=>photo.remove()
+   article.querySelector('h2').before(photo)
+  }
+  modal.showModal();modal.scrollTop=0;lenis?.stop()
+ }
+ novos.append(el)
+}
+$('#list').prepend(novos)
 data.forEach(([name,type,desc,img,url],idx)=>{
  let el=document.createElement('button'),photo=img?'<img loading="lazy" alt="" src="img/'+img+'">':''
  el.className=idx<4?'card':'row'

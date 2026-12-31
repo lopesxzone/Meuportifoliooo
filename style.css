@@ -25,3 +25,7 @@
 @media(max-width:380px){footer{flex-wrap:wrap}.contact{font-size:11px}.block h2{font-size:39px}}
 
 footer{flex-wrap:wrap;row-gap:22px}.notice{flex:0 0 100%;border-top:1px solid #fff2;padding-top:22px;color:#afa9a2;font-size:13px;line-height:1.65}dialog{max-height:90svh;overscroll-behavior:contain}article h2{font-size:clamp(28px,5vw,40px)}
+#list .novo small{display:block;color:var(--a);font-size:10px}
+.novo .miniatura{flex:none;width:52px;height:52px;object-fit:contain;border-radius:50%;background:#fff6e4;padding:4px}
+article .amostra{display:block;object-fit:contain;height:min(27svh,240px);padding:12px;background:#fff6e4}
+@media(max-width:760px){#list .novo small{font-size:9px;margin-top:5px;letter-spacing:1px}.novo span{color:inherit;overflow-wrap:anywhere}.novo .miniatura{width:42px;height:42px}}
